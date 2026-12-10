@@ -1,0 +1,69 @@
+/* CAMP! privacy policy: static, no scripts, no external fonts or requests. */
+:root {
+  --bg: #fbfaf8; --fg: #1d2127; --muted: #5a626d; --line: #dcd8d0; --card: #ffffff;
+  --accent: #b4410a; --accent-fg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a; --fg: #eceae5; --muted: #a3a9b3; --line: #343841; --card: #1c1f25;
+    --accent: #ff9a62; --accent-fg: #14161a;
+  }
+}
+* { box-sizing: border-box; }
+:root { color-scheme: light dark; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 1.0625rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+.skip { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-fg); padding: .6rem 1rem; z-index: 10; }
+.skip:focus { left: 0; outline: 3px solid var(--fg); outline-offset: 2px; }
+header.site { border-bottom: 1px solid var(--line); background: var(--card); }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 1rem 1.1rem; }
+.brand { font-weight: 800; font-size: 1.6rem; letter-spacing: .01em; color: var(--accent); margin: 0; }
+.brand small { display: block; font-size: .9rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+main.wrap { padding-top: 1.5rem; padding-bottom: 3rem; }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: .2rem 0 .4rem; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 2.2rem 0 .6rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.4rem 0 .3rem; }
+p, li { max-width: 40rem; overflow-wrap: break-word; }
+h2[id], h3[id] { scroll-margin-top: 1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin: .3rem 0; }
+a { color: var(--accent); text-underline-offset: .15em; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.meta { color: var(--muted); margin: 0 0 1rem; }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .2rem 1.1rem 1rem; margin: 1.2rem 0; }
+.summary h2 { border: 0; margin-top: .8rem; }
+nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .3rem 1rem; margin: 1.2rem 0; }
+nav.toc summary { cursor: pointer; font-weight: 600; padding: .5rem 0; }
+nav.toc ol { columns: 1; margin: .2rem 0 .8rem; }
+.tablewrap { margin: .8rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .98rem; }
+th, td { border: 1px solid var(--line); padding: .5rem .6rem; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+.contact { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .8rem 1.1rem; }
+.contact .email { font-weight: 700; font-size: 1.15rem; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+/* Narrow screens: each row becomes a stacked card (category, then period). Roles on the table elements in the HTML keep the table semantics. */
+@media (max-width: 39.99rem) {
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  tr { border: 1px solid var(--line); border-radius: .6rem; margin: 0 0 .7rem; background: var(--card); overflow: hidden; }
+  th, td { border: 0; padding: .55rem .8rem; }
+  tbody th { background: transparent; font-weight: 700; padding-bottom: .1rem; }
+  tbody td { padding-top: 0; color: var(--fg); }
+}
+@media (min-width: 40rem) { nav.toc ol { columns: 2; } h1 { font-size: 2.2rem; } }
+@media (max-width: 24rem) { body { font-size: 1rem; } .wrap { padding-left: .85rem; padding-right: .85rem; } h1 { font-size: 1.6rem; } h2 { font-size: 1.2rem; } .contact .email { font-size: 1rem; } }
+@media print {
+  .skip, nav.toc { display: none; }
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.45; }
+  header.site, .summary, .contact { background: #fff; border-color: #000; }
+  .brand, .brand small, .meta, footer { color: #000; }
+  a { color: #000; text-decoration: underline; }
+  h2, h3 { break-after: avoid; }
+  table, tr, .summary, .contact { break-inside: avoid; }
+  table { font-size: 10pt; }
+  th, td { border-color: #000; background: #fff; }
+}
